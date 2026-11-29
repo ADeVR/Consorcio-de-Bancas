@@ -41,20 +41,6 @@
     padding: 20px;
 }
 
-.panel-tab {
-    border: 1px solid #ced4da;
-    background: white;
-    padding: 10px 16px;
-    border-radius: 8px;
-    margin-right: 5px;
-}
-
-.panel-tab.active {
-    background: var(--color-marco-fondo);
-    color: white;
-    border-color: var(--color-marco-fondo);
-}
-
 /* DESKTOP: make room for the panel */
 @media (min-width: 769px) {
     body.panel-open .main-layout {
@@ -77,27 +63,36 @@
 
 <div class="main-layout">
 
-    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
-        <h4>Registrar Jugada</h4>
-
+    <!-- BIENVENIDA (mismo estilo que el Panel principal) -->
+    <section class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
         <div>
+            <span class="small fw-bold text-success text-uppercase">Módulo 4 · Jugar</span>
+            <h1 class="display-6 fw-bold mt-2 mb-2">
+                ¡Hola, <?= htmlspecialchars($_SESSION['usuario']) ?>!
+            </h1>
+            <p class="text-secondary mb-0">
+                Registra las jugadas del cliente. Usa los botones de la derecha para consultar o anular tickets.
+            </p>
+        </div>
+
+        <div class="d-flex gap-2 flex-wrap">
             <button type="button"
-                    class="btn btn-secundario"
+                    class="btn btn-outline-success"
                     onclick="abrirPanel('consultar')">
-                Consultar jugadas
+                <i class="bi bi-search me-1"></i> Consultar jugadas
             </button>
 
             <button type="button"
-                    class="btn btn-secundario"
+                    class="btn btn-outline-success"
                     onclick="abrirPanel('anulaciones')">
-                Anulaciones
+                <i class="bi bi-x-circle me-1"></i> Anulaciones
             </button>
         </div>
-    </div>
+    </section>
 
     <!-- REGISTRAR -->
-    <div class="card shadow">
-        <div class="card-header bg-light">
+    <div class="card">
+        <div class="card-header">
             <h5 class="mb-0">Registrar jugada</h5>
         </div>
 
@@ -142,7 +137,7 @@
 
             </div>
 
-            <button type="button" class="btn btn-secundario"
+            <button type="button" class="btn btn-outline-success"
                     id="btnAgregar">
                 + Agregar al ticket
             </button>
@@ -151,8 +146,8 @@
     </div>
 
     <!-- LISTA DE JUGADAS -->
-    <div class="card shadow mt-4">
-        <div class="card-header bg-light">
+    <div class="card mt-4">
+        <div class="card-header">
             <h5 class="mb-0">Jugadas del ticket</h5>
         </div>
 
@@ -182,13 +177,14 @@
                 </table>
             </div>
 
-            <button type="button" class="btn btn-principal"
+            <button type="button" class="btn btn-success"
                     id="btnGuardar">
                 Registrar ticket
             </button>
 
-            <a href="index.php" class="btn btn-secundario">
-                Volver al menú
+            <a href="<?= htmlspecialchars($rutaSeguridad) ?>/inicio.php"
+               class="btn btn-outline-secondary">
+                Volver al panel
             </a>
 
         </div>
@@ -217,7 +213,7 @@
                 </button>
             </div>
 
-            <button type="button" class="btn btn-secundario"
+            <button type="button" class="btn btn-light border"
                     onclick="cerrarPanel()">
                 &times; Cerrar
             </button>
@@ -252,7 +248,7 @@
                 </div>
 
                 <div class="col-md-4">
-                    <button type="button" class="btn btn-principal"
+                    <button type="button" class="btn btn-success"
                             id="btnBuscar">
                         Buscar
                     </button>
@@ -319,7 +315,7 @@
                     </div>
 
                     <button type="button"
-                            class="btn btn-peligro w-100"
+                            class="btn btn-danger w-100"
                             id="btnEnviar">
                         Enviar solicitud
                     </button>

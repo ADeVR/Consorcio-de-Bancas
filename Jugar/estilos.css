@@ -1,0 +1,48 @@
+/* =========================================================
+   Módulo 4 - Jugar: ajustes propios
+   Se carga después de estilosglobal.css y del estilo del Panel,
+   así que estas reglas tienen la última palabra.
+   ========================================================= */
+
+/* El estilo global pone las tablas en 20px; aquí las dejamos
+   del mismo tamaño que el resto del Panel */
+.table {
+    font-size: 15px;
+}
+
+.table thead th {
+    color: var(--texto-suave);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+}
+
+/* Campos con el borde suave del Panel */
+.form-control,
+.form-select {
+    border: 1px solid var(--borde-app);
+    border-radius: 10px;
+    font-size: 15px;
+}
+
+/* El global pone los select angostos (width: auto); aquí ocupan su columna */
+.form-select {
+    width: 100%;
+}
+
+/* Pestañas del panel lateral */
+.panel-tab {
+    border: 1px solid var(--borde-app);
+    background: #fff;
+    padding: 8px 16px;
+    border-radius: 10px;
+    margin-right: 5px;
+    font-weight: 600;
+    color: var(--texto-app);
+}
+
+.panel-tab.active {
+    background: var(--institucional);
+    border-color: var(--institucional);
+    color: #fff;
+}
