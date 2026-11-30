@@ -3,14 +3,31 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Número Ganadores</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="../estilosglobal.css">
-    <link rel="stylesheet" href="estilos.css">
+    <title>Numeros Ganadores</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="CSS/Style.css" />
+    <link rel="stylesheet" href="estilosglobal.css" />
   </head>
   <body>
     <div class="container mt-4">
-      <h1 class="mb-2">Módulo Número Ganadores</h1>
+      <nav class="barra-principal">
+        <div class="nombre-sistema">Sistema de Consorcio de Bancas</div>
+
+        <div class="opciones-usuario">
+          <span class="informacion-modulo"> Módulo - Numeros Ganadores | </span>
+
+          <a href="/ConsorcioDeBancas/Seguridad/php/inicio.php" class="btn btn-outline-secondary btn-sm"> Panel </a>
+
+          <a href="#" class="btn btn-outline-secondary btn-sm">
+            Cerrar sesión
+          </a>
+        </div>
+      </nav>
+      <h1 class="mb-2">Numeros Ganadores</h1>
 
       <p class="text-muted">Registro y validación de resultados de lotería</p>
 
@@ -192,22 +209,38 @@
               Pendiente
             </span>
           </div>
-          
-<div class="mt-3">
 
-    <p class="mb-1">
-        <strong>Ingresado por:</strong>
-        <span id="usuarioResultado">-</span>
-    </p>
+          <div class="mt-3">
+            <p class="mb-1">
+              <strong>Ingresado por:</strong>
+              <span id="usuarioResultado">-</span>
+            </p>
 
-    <p class="mb-0">
-        <strong>Fecha y hora:</strong>
-        <span id="fechaResultado">-</span>
-    </p>
-
-</div>
-
+            <p class="mb-0">
+              <strong>Fecha y hora:</strong>
+              <span id="fechaResultado">-</span>
+            </p>
+          </div>
         </div>
+      </div>
+
+      <div id="formularioGanador" style="display: none">
+        <h3>Registrar jugada ganadora</h3>
+
+        <form id="formRegistrarGanador">
+          <label>ID del detalle:</label>
+          <input type="number" id="id_detalle" min="1" required />
+
+          <label>ID del premio:</label>
+          <input type="number" id="id_premio" min="1" required />
+
+          <label>Fecha del sorteo:</label>
+          <input type="date" id="fecha_sorteo" required />
+
+          <button type="submit">Registrar ganador</button>
+        </form>
+
+        <p id="mensajeRegistro"></p>
       </div>
 
       <div class="card mb-4">
@@ -236,10 +269,32 @@
           </div>
         </div>
       </div>
+
+      <div id="seccionGanadoresBD">
+        <h3>Ganadores registrados en la base de datos</h3>
+
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>ID Detalle</th>
+              <th>ID Premio</th>
+              <th>Nombre del premio</th>
+              <th>Fecha del sorteo</th>
+            </tr>
+          </thead>
+
+          <tbody id="tablaGanadoresBD">
+            <tr>
+              <td colspan="5">Cargando ganadores...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-    
+
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
-    <script src="JS/NumerosGanadores.js"></script>
+    <script src="JS/NumeroGanadores.js"></script>
   </body>
 </html>

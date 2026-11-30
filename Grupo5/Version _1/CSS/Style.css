@@ -1,0 +1,41 @@
+
+.barra-principal {
+    width: 100%;
+    min-height: 45px;
+    padding: 5px 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background-color: #ffffff;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.nombre-sistema {
+    font-size: 18px;
+    font-weight: bold;
+    color: #212529;
+}
+
+.opciones-usuario {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.informacion-modulo {
+    font-size: 14px;
+    color: #212529;
+}
+
+@media (max-width: 600px) {
+    .barra-principal {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .opciones-usuario {
+        flex-wrap: wrap;
+    }
+}
