@@ -56,13 +56,20 @@ class ReporteGeneralModel
         if (!$stmt->execute()) {
 
             $error = $stmt->error;
-
             $stmt->close();
 
             throw new RuntimeException($error);
         }
 
         $resultado = $stmt->get_result();
+
+        if (!$resultado) {
+
+            $error = $stmt->error;
+            $stmt->close();
+
+            throw new RuntimeException($error);
+        }
 
         $datos = $resultado->fetch_assoc() ?: [];
 
@@ -181,7 +188,7 @@ class ReporteGeneralModel
             INNER JOIN premios_juego pj
                 ON pj.id = ng.id_premio
 
-            WHERE DATE(ng.fecha_sorteo) BETWEEN ? AND ?
+            WHERE ng.fecha_sorteo BETWEEN ? AND ?
 
             AND t.estado = 'activo'
         ";
@@ -238,15 +245,11 @@ class ReporteGeneralModel
                     END
                 ), 0) AS monto_pendiente
 
-            FROM vista_pagos
+            FROM pagos
 
-            WHERE (
-                fecha_pago >= ?
+            WHERE fecha_pago >= ?
 
-                AND fecha_pago < DATE_ADD(?, INTERVAL 1 DAY)
-
-                OR fecha_pago IS NULL
-            )
+            AND fecha_pago < DATE_ADD(?, INTERVAL 1 DAY)
         ";
 
         return $this->consultar(
@@ -259,21 +262,93 @@ class ReporteGeneralModel
         );
     }
 
+
     /**
      * ======================================================
-     * 4. OBTENER RESUMEN GENERAL
+     * 4. RESUMEN DE SORTEOS
+     * ======================================================
+     */
+    public function obtenerResumenSorteos(array $filtros): array
+    {
+        $sql = "
+            SELECT
+
+                COUNT(*) AS total_sorteos,
+
+                COALESCE(SUM(
+                    CASE
+                        WHEN EXISTS (
+
+                            SELECT 1
+
+                            FROM jugada_detalle jd
+
+                            INNER JOIN ticket t
+                                ON t.id_ticket = jd.id_ticket
+
+                            WHERE jd.id_sorteo = s.id
+
+                            AND t.fecha_hora >= ?
+
+                            AND t.fecha_hora < DATE_ADD(
+                                ?, INTERVAL 1 DAY
+                            )
+
+                            AND t.estado = 'activo'
+
+                        )
+                        THEN 1
+                        ELSE 0
+                    END
+                ), 0) AS sorteos_con_ventas
+
+            FROM sorteos s
+
+            WHERE s.fecha_creacion >= ?
+
+            AND s.fecha_creacion < DATE_ADD(
+                ?, INTERVAL 1 DAY
+            )
+        ";
+
+        return $this->consultar(
+            $sql,
+            'ssss',
+            [
+                $filtros['desde'] . ' 00:00:00',
+                $filtros['hasta'] . ' 00:00:00',
+                $filtros['desde'] . ' 00:00:00',
+                $filtros['hasta'] . ' 00:00:00'
+            ]
+        );
+    }
+
+
+    
+    /**
+     * ======================================================
+     * 5. OBTENER RESUMEN GENERAL
      * ======================================================
      */
     public function obtenerResumenGeneral(array $filtros): array
     {
+        $sorteos = $this->obtenerResumenSorteos($filtros);
+
+        $sorteos['sorteos_sin_ventas'] =
+            (int) $sorteos['total_sorteos']
+            - (int) $sorteos['sorteos_con_ventas'];
+
         return [
 
             'ventas' => $this->obtenerResumenVentas($filtros),
 
             'premios' => $this->obtenerResumenPremios($filtros),
 
-            'pagos' => $this->obtenerResumenPagos($filtros)
+            'pagos' => $this->obtenerResumenPagos($filtros),
+
+            'sorteos' => $sorteos
 
         ];
     }
+
 }

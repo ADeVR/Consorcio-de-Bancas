@@ -80,14 +80,13 @@ class ReporteGeneralController
 
         } catch (Throwable $e) {
 
-            error_log(
-                'Error en ReporteGeneralController: '
-                . $e->getMessage()
-            );
+    error_log(
+        'Error en ReporteGeneralController: '
+        . $e->getMessage()
+    );
 
-            $error = 'No fue posible cargar el reporte general. '
-                   . 'Verifica la configuración y los registros del sistema.';
-        }
+    $error = 'ERROR REAL: ' . $e->getMessage();
+}
 
         // 5. Cargar vista.
 

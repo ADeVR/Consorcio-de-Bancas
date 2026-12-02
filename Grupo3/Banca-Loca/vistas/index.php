@@ -1,4 +1,12 @@
 
+<?php
+
+// Conectar con la sesión central de Consorcio de Bancas.
+require_once __DIR__ . '/../seguridad/sesion.php';
+require_once __DIR__ . '/../vistas/index.php';
+
+?>
+
 <!DOCTYPE html>
 <html lang="es">
 
@@ -18,7 +26,7 @@
           rel="stylesheet">
 
     <!-- Estilos propios -->
-    <link rel="stylesheet" href="/banca_loca/reportes.css?v=5">
+    <link rel="stylesheet" href="/banca_loca/reportes.css?v=6">
 
 </head>
 
@@ -26,21 +34,58 @@
 
 <main class="container-fluid reportes-container">
 
+    <!-- NAVEGACIÓN SUPERIOR -->
+
+    <nav class="reportes-navigation">
+
+        <span class="navigation-title">
+            <i class="bi bi-clipboard-data"></i>
+            Centro de Reportes
+        </span>
+
+        <a href="/banca_loca/python_dashboard.php"
+           class="dashboard-link">
+
+            <i class="bi bi-speedometer2"></i>
+            Dashboard Python
+            <i class="bi bi-arrow-up-right"></i>
+
+        </a>
+
+    </nav>
+
+
     <!-- PANEL DE BIENVENIDA -->
 
     <section class="welcome-panel">
 
-        <div>
+        <div class="welcome-content">
 
             <span class="welcome-label">
                 PANEL DE ADMINISTRACIÓN
             </span>
 
-            <h2>GRUPO->3 ¡CENTRO DE REPORTES!</h2>
+            <h2>GRUPO 3 | ¡CENTRO DE REPORTES!</h2>
 
             <p>
                 Consulta las operaciones, ventas, sorteos y movimientos
                 financieros de tu sistema de loterías.
+            </p>
+
+            <p class="welcome-user">
+
+                Bienvenido:
+
+                <strong>
+                    <?= htmlspecialchars($usuario, ENT_QUOTES, 'UTF-8') ?>
+                </strong>
+
+                | Rol:
+
+                <strong>
+                    <?= htmlspecialchars($rol, ENT_QUOTES, 'UTF-8') ?>
+                </strong>
+
             </p>
 
         </div>
@@ -66,7 +111,6 @@
 
 
         <div class="row g-4">
-
 
             <!-- REPORTE DE VENTAS -->
 
@@ -115,17 +159,13 @@
                         historial y detalles de cada boleto.
                     </p>
 
-                    <span class="report-status">
+                    <a href="/banca_loca/reporte_tickets.php"
+                       class="btn btn-success mt-3">
 
-                        <a href="/banca_loca/reporte_tickets.php"
-                           class="btn btn-success mt-3">
+                        <i class="bi bi-box-arrow-in-right me-1"></i>
+                        Abrir reporte
 
-                            <i class="bi bi-box-arrow-in-right me-1"></i>
-                            Abrir reporte
-
-                        </a>
-
-                    </span>
+                    </a>
 
                 </article>
 
@@ -149,17 +189,13 @@
                         y números ganadores.
                     </p>
 
-                    <span class="report-status">
+                    <a href="/banca_loca/reporte_sorteos.php"
+                       class="btn btn-warning mt-3">
 
-                        <a href="/banca_loca/reporte_sorteos.php"
-                           class="btn btn-warning mt-3">
+                        <i class="bi bi-box-arrow-in-right me-1"></i>
+                        Abrir reporte
 
-                            <i class="bi bi-box-arrow-in-right me-1"></i>
-                            Abrir reporte
-
-                        </a>
-
-                    </span>
+                    </a>
 
                 </article>
 
@@ -254,7 +290,6 @@
                 </article>
 
             </div>
-
 
         </div>
 

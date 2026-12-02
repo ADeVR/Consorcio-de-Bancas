@@ -4,16 +4,23 @@
 /**
  * ==========================================================
  * CONTROLADOR DE VENTAS
- * Sistema de Administración de Loterías
+ * Integración con FastAPI
  * ==========================================================
  */
 
-// Cargar el modelo desde la carpeta principal.
-require_once dirname(__DIR__) . '/ventasmodel.php';
+// Cargar el modelo de comunicación con FastAPI.
+require_once dirname(__DIR__) . '/modelos/ApiPythonModel.php';
 
 
 class VentasController
 {
+    private ApiPythonModel $apiPython;
+
+    public function __construct()
+    {
+        $this->apiPython = new ApiPythonModel();
+    }
+
     /**
      * Validar formato de fecha.
      */
@@ -63,11 +70,8 @@ class VentasController
         ];
 
         $ventas = [];
-
         $usuarios = [];
-
         $loterias = [];
-
         $sorteos = [];
 
         $error = '';
@@ -80,9 +84,7 @@ class VentasController
         $hasta = date('Y-m-d');
 
         $usuario = 0;
-
         $loteria = 0;
-
         $sorteo = 0;
 
         // --------------------------------------------------
@@ -90,7 +92,6 @@ class VentasController
         // --------------------------------------------------
 
         $fechaDesde = $_GET['desde'] ?? $desde;
-
         $fechaHasta = $_GET['hasta'] ?? $hasta;
 
         if ($this->validarFecha($fechaDesde)) {
@@ -133,42 +134,62 @@ class VentasController
         ];
 
         // --------------------------------------------------
-        // 6. CONSULTAR MODELO DE VENTAS
+        // 6. CONSULTAR REPORTE DESDE FASTAPI
         // --------------------------------------------------
 
         try {
 
-            $modelo = new VentasModel($conexion);
-
-            // Resumen de ventas.
-            $resultadoResumen = $modelo->obtenerResumen($filtros);
-
-            $resumen = array_merge(
-                $resumen,
-                $resultadoResumen
+            $resultado = $this->apiPython->obtenerVentas(
+                $desde,
+                $hasta,
+                $usuario,
+                $loteria,
+                $sorteo
             );
 
-            // Detalle de tickets y jugadas.
-            $ventas = $modelo->obtenerVentas($filtros);
+            if ($resultado === null) {
 
-            // Listado de usuarios.
-            $usuarios = $modelo->obtenerUsuarios();
+                $error = 'No fue posible consultar el reporte de ventas. '
+                       . $this->apiPython->obtenerUltimoError();
 
-            // Listado de loterías.
-            $loterias = $modelo->obtenerLoterias();
+            } else {
 
-            // Listado de sorteos.
-            $sorteos = $modelo->obtenerSorteos();
+                // Resumen de ventas.
+                if (isset($resultado['resumen']) && is_array($resultado['resumen'])) {
+
+                    $resumen = array_merge(
+                        $resumen,
+                        $resultado['resumen']
+                    );
+                }
+
+                // Detalle de tickets y jugadas.
+                $ventas = $resultado['ventas'] ?? [];
+
+                // Listado de usuarios.
+                $usuarios = $resultado['usuarios'] ?? [];
+
+                // Listado de loterías.
+                $loterias = $resultado['loterias'] ?? [];
+
+                // Listado de sorteos.
+                $sorteos = $resultado['sorteos'] ?? [];
+
+                // Comprobar que los resultados sean arreglos.
+                $ventas = is_array($ventas) ? $ventas : [];
+                $usuarios = is_array($usuarios) ? $usuarios : [];
+                $loterias = is_array($loterias) ? $loterias : [];
+                $sorteos = is_array($sorteos) ? $sorteos : [];
+            }
 
         } catch (Throwable $e) {
 
-            // Guardar detalles técnicos en el registro de PHP.
             error_log(
                 'Error en VentasController: ' . $e->getMessage()
             );
 
             $error = 'No fue posible cargar el reporte de ventas. '
-                   . 'Verifica los registros y la configuración del sistema.';
+                   . 'Verifica la conexión con FastAPI.';
         }
 
         // --------------------------------------------------
