@@ -39,12 +39,12 @@
                     <h2 class="h4 mb-1">Configuración del sistema</h2>
                     <p class="text-secondary mb-0">Administra loterías, horarios y reglas de premios desde un solo lugar.</p>
                 </div>
-                <a class="btn btn-secundario" href="../Seguridad/php/inicio.php">← Panel principal</a>
+                <a class="btn btn-outline-success" href="../Seguridad/php/inicio.php">← Panel principal</a>
                 
                 <button
                 type="button"
                 id="btnExportarJson"
-                class="btn btn-principal">
+                class="btn btn-success">
                 Exportar configuración
                 </button>
                 
@@ -98,7 +98,7 @@
                         <button
                             id="btnAgregarLoteria"
                             type="button"
-                            class="btn btn-principal w-100">
+                            class="btn btn-success w-100">
                             Guardar
                         </button>
                     </div>
@@ -215,7 +215,7 @@
                     <div class="col-12">
                         <button
                             type="button"
-                            class="btn btn-principal"
+                            class="btn btn-success"
                             onclick="agregarSorteo()">
                             Guardar sorteo
                         </button>
@@ -395,7 +395,7 @@
                 <div class="mt-4">
                     <button
                         type="button"
-                        class="btn btn-principal"
+                        class="btn btn-success"
                         onclick="agregarJuego()">
                         Guardar modalidad
                     </button>
@@ -408,6 +408,98 @@
 
             </div>
         </section>
+
+
+<!-- SECCIÓN: SERVIDOR DE LA APLICACIÓN -->
+<style>
+    #seccion-servidor .form-check:has(input[type="radio"]:checked) {
+        border-color: #0d6efd !important;
+    }
+</style>
+<section id="seccion-servidor" class="card config-card shadow-sm mb-4">
+
+    <div class="card-header bg-white py-3">
+        <h2 class="h5 mb-0">Servidor de la aplicación</h2>
+    </div>
+
+    <div class="card-body">
+
+        <p class="text-secondary small">
+            Elige dónde está instalado el sistema. Según tu elección, los demás
+            módulos usarán archivos <strong>.php</strong> o <strong>.asp</strong>.
+        </p>
+
+        <div class="row g-3">
+
+            <div class="col-md-6">
+                <label class="form-check border rounded p-3 h-100 d-flex gap-3 align-items-start">
+                    <input class="form-check-input mt-1" type="radio"
+                           name="tipoServidor" id="servidorApache" value="apache">
+                    <span>
+                        <strong class="d-block">Apache</strong>
+                        <small class="text-secondary">
+                            Ventajas: gratuito, flexible y compatible con numerosos módulos; sencillo para alojar aplicaciones PHP. Sistema operativo preferido: Linux en producción; Windows con XAMPP/WAMP o macOS con MAMP para desarrollo.
+                        </small>
+                    </span>
+                </label>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-check border rounded p-3 h-100 d-flex gap-3 align-items-start">
+                    <input class="form-check-input mt-1" type="radio"
+                           name="tipoServidor" id="servidorIis" value="iis">
+                    <span>
+                        <strong class="d-block">IIS de Windows (ASP)</strong>
+                        <small class="text-secondary">
+                            Ventajas: integración nativa con Windows y tecnologías Microsoft, con administración centralizada. Sistema operativo preferido: Windows Server.
+                        </small>
+                    </span>
+                </label>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-check border rounded p-3 h-100 d-flex gap-3 align-items-start">
+                    <input class="form-check-input mt-1" type="radio"
+                           name="tipoServidor" id="servidorNginx" value="nginx">
+                    <span>
+                        <strong class="d-block">Nginx</strong>
+                        <small class="text-secondary">
+                            Ventajas: eficiente en recursos, rápido y capaz de atender muchas conexiones simultáneas; ejecuta PHP mediante PHP-FPM. Sistema operativo preferido: Linux en producción; también compatible con Windows y macOS.
+                        </small>
+                    </span>
+                </label>
+            </div>
+
+            <div class="col-md-8">
+                <label for="urlServidor" class="form-label">
+                    Dirección base del sistema
+                </label>
+                <input type="text" id="urlServidor" class="form-control"
+                       placeholder="Ej.: http://localhost/banca">
+                <div id="errorServidor" class="text-danger small mt-1"></div>
+            </div>
+
+            <div class="col-md-4 d-flex align-items-end gap-2">
+                <button type="button" id="btnGuardarServidor"
+                        class="btn btn-success flex-fill">
+                    Guardar
+                </button>
+                <button type="button" id="btnProbarServidor"
+                        class="btn btn-outline-success flex-fill">
+                    Probar
+                </button>
+            </div>
+
+        </div>
+
+        <div id="estadoServidor" class="alert alert-secondary mt-3 mb-0 py-2"
+             role="status">
+            Aún no has configurado un servidor.
+        </div>
+
+    </div>
+
+</section>
 
     </main>
 
